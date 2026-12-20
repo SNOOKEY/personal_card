@@ -87,6 +87,90 @@
       stroke: rgba(255, 255, 255, 0.14);
     }
 
+    /* Intro Hand + Spinning Hat Overlay */
+    .intro-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, #8ec5fc 0%, #c5cffd 58%, #fbf8f1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.55s ease;
+    }
+    html[data-theme="dark"] .intro-stage {
+      background: linear-gradient(180deg, #1b284d 0%, #14172b 65%, #1c1d24 100%);
+    }
+    .intro-stage.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .intro-rig {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center 42%;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+    .intro-rig.zoom-in {
+      transform: scale(2.8);
+    }
+    .intro-hand {
+      position: absolute;
+      bottom: -24px;
+      left: 18px;
+      width: 240px;
+      height: auto;
+      transition: transform 0.45s ease, opacity 0.4s ease;
+    }
+    .intro-rig.zoom-in .intro-hand {
+      transform: translate(-30px, 70px);
+      opacity: 0;
+    }
+    .intro-hat-spin {
+      position: absolute;
+      top: 46px;
+      left: 62px;
+      width: 196px;
+      transform-style: preserve-3d;
+      perspective: 600px;
+      animation: hatSpin3D 0.55s linear infinite;
+    }
+    @keyframes hatSpin3D {
+      0% { transform: rotate(-18deg) rotateY(0deg); }
+      100% { transform: rotate(-18deg) rotateY(360deg); }
+    }
+
+    /* Perched spinning hat on 'a' in "ace" */
+    .ace-a {
+      position: relative;
+      display: inline-block;
+    }
+    .perched-hat {
+      position: absolute;
+      top: -0.30em;
+      left: -0.10em;
+      width: 0.76em;
+      height: auto;
+      pointer-events: auto;
+      cursor: pointer;
+      transform-origin: center center;
+      opacity: 0;
+      z-index: 5;
+    }
+    .perched-hat.landed {
+      opacity: 1;
+      animation: perchedSpin 2.4s linear infinite;
+    }
+    @keyframes perchedSpin {
+      0% { transform: rotate(-14deg) rotateY(0deg); }
+      100% { transform: rotate(-14deg) rotateY(360deg); }
+    }
+
     /* Single Fixed Frame */
     .hero-frame {
       position: relative;
@@ -220,9 +304,9 @@
     .line-inner {
       display: inline-block;
       transform: translateY(115%);
-      animation: riseUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: riseUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.75s forwards;
     }
-    .line-mask:nth-child(2) .line-inner { animation-delay: 0.14s; }
+    .line-mask:nth-child(2) .line-inner { animation-delay: 1.88s; }
     @keyframes riseUp { to { transform: translateY(0); } }
 
     .orb-letter-slot {
@@ -288,9 +372,9 @@
       stroke-dashoffset: 420;
       animation: drawStroke 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .draw-d1 { animation-delay: 1.1s; }
-    .draw-d2 { animation-delay: 1.38s; }
-    .draw-d3 { animation-delay: 1.62s; }
+    .draw-d1 { animation-delay: 2.4s; }
+    .draw-d2 { animation-delay: 2.65s; }
+    .draw-d3 { animation-delay: 2.9s; }
     @keyframes drawStroke { to { stroke-dashoffset: 0; } }
 
     .hero-meta {
@@ -335,7 +419,7 @@
       font-weight: 700;
       line-height: 1.05;
       opacity: 0;
-      animation: noteFade 0.6s ease 1.9s forwards;
+      animation: noteFade 0.6s ease 3.1s forwards;
       pointer-events: none;
       white-space: nowrap;
     }
@@ -544,6 +628,30 @@
   </svg>
 
   <main class="hero-frame" aria-label="Anas personal profile card">
+    <!-- Intro: Hand + Spinning Straw Hat -> Zoom In -> Lands on 'a' -->
+    <div class="intro-stage" id="introStage" aria-hidden="true">
+      <div class="intro-rig" id="introRig">
+        <!-- Spinning Straw Hat -->
+        <div class="intro-hat-spin" id="introHatSpin">
+          <svg viewBox="0 0 120 72" width="100%" height="100%">
+            <path d="M24 44 C26 10, 94 10, 96 44 Z" fill="#F4C542" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M35 28 Q60 21 85 28" fill="none" stroke="#D99B1C" stroke-width="2" stroke-linecap="round"/>
+            <path d="M44 19 Q60 15 76 19" fill="none" stroke="#D99B1C" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M24.5 36.5 Q60 43 95.5 36.5 L96.5 44.5 Q60 51 23.5 44.5 Z" fill="#E63946" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="48" rx="54" ry="15" fill="#F4C542" stroke="#111" stroke-width="3.2"/>
+            <path d="M20 48 Q60 58 100 48" fill="none" stroke="#D99B1C" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <!-- Stylized Hand Only (no Luffy) balancing hat on index finger -->
+        <svg class="intro-hand" viewBox="0 0 260 240" fill="none">
+          <path d="M18 238 L86 158 C95 148, 102 134, 105 118 L112 72 C114 60, 128 60, 128 74 L126 112 C134 110, 146 112, 150 122 C158 122, 168 126, 170 136 C178 138, 184 148, 178 158 L142 192 L82 238 Z" fill="#F1C27D" stroke="#111" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M126 122 Q138 124 142 136" stroke="#111" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M144 132 Q156 135 160 146" stroke="#111" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M106 140 Q122 146 132 158" stroke="#111" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
     <header class="top-nav">
       <span class="nav-tag">PROFILE CARD</span>
 
@@ -575,7 +683,14 @@
         <h1 class="hero-headline" id="heroHeadline">
           <span class="line-mask">
             <span class="line-inner">
-              ace
+              <span class="ace-a" id="aceA">a<span class="perched-hat" id="perchedHat" title="Spinning Straw Hat" aria-hidden="true">
+                <svg viewBox="0 0 120 72" width="100%" height="100%">
+                  <path d="M24 44 C26 10, 94 10, 96 44 Z" fill="#F4C542" stroke="#111" stroke-width="3.6" stroke-linejoin="round"/>
+                  <path d="M35 28 Q60 21 85 28" fill="none" stroke="#D99B1C" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M24.5 36.5 Q60 43 95.5 36.5 L96.5 44.5 Q60 51 23.5 44.5 Z" fill="#E63946" stroke="#111" stroke-width="2.8" stroke-linejoin="round"/>
+                  <ellipse cx="60" cy="48" rx="54" ry="15" fill="#F4C542" stroke="#111" stroke-width="3.6"/>
+                </svg>
+              </span></span>ce
               <span class="orb-letter-slot">
                 <svg class="orb-arrows-svg" viewBox="0 0 80 48" aria-hidden="true">
                   <path class="draw-path draw-d3" d="M 16 4 Q 24 22 33 38 M 26 35 L 33 39 L 36 31" stroke="#6d86f2" stroke-width="2.6" />
@@ -652,6 +767,27 @@
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById("noteName").textContent = PROFILE.name;
+
+    // Intro sequence: Hand + Spinning Hat -> Zoom In -> Land on 'a' in "ace"
+    const introStage = document.getElementById("introStage");
+    const introRig = document.getElementById("introRig");
+    const perchedHat = document.getElementById("perchedHat");
+
+    if (reducedMotion) {
+      introStage.style.display = "none";
+      perchedHat.classList.add("landed");
+    } else {
+      setTimeout(() => {
+        introRig.classList.add("zoom-in");
+      }, 1250);
+      setTimeout(() => {
+        introStage.classList.add("fade-out");
+        perchedHat.classList.add("landed");
+      }, 1950);
+      setTimeout(() => {
+        introStage.style.display = "none";
+      }, 2550);
+    }
     document.getElementById("heroNameRole").textContent = `${PROFILE.name.toUpperCase()} · ${PROFILE.role.toUpperCase()}`;
 
     const skillsRow = document.getElementById("skillsRow");
@@ -901,7 +1037,7 @@
           if (engine !== myEngine) return;
           const ceiling = Bodies.rectangle(boxW / 2, -wallThick / 2, boxW + 400, wallThick, { isStatic: true, restitution: 0.4 });
           World.add(myEngine.world, ceiling);
-        }, 420 + specs.length * 55 + 800);
+        }, 2100 + specs.length * 55 + 800);
         spawnTimers.push(ceilTid);
       }
 
@@ -967,7 +1103,7 @@
             item.spawned = true;
             el.style.opacity = "1";
             World.add(myEngine.world, body);
-          }, 420 + idx * 55);
+          }, 2100 + idx * 55);
           spawnTimers.push(tid);
         }
 
