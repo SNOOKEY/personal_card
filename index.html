@@ -257,7 +257,8 @@
       pointer-events: none;
     }
     .hero-center canvas,
-    .hero-skill-badge { pointer-events: auto; }
+    .hero-skill-badge,
+    .hero-link { pointer-events: auto; }
 
     .headline-wrap {
       position: relative;
@@ -376,6 +377,11 @@
       transform: translateY(110%);
       opacity: 0;
       animation: icomatReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.32s 1 forwards;
+    }
+    .hero-link {
+      color: var(--tomato);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* 3 Technical Skills strip in Hero */
@@ -704,9 +710,9 @@
         </div>
       </div>
 
-      <!-- Name, Role & Interactive 3 Technical Skills -->
+      <!-- Name, Role, Experience, LinkedIn & Interactive 3 Technical Skills -->
       <div class="hero-meta">
-        <div class="hero-role" id="heroNameRole">ANAS · SOFTWARE ENGINEER</div>
+        <div class="hero-role" id="heroNameRole">ANAS · SOFTWARE ENGINEER · ~3 YEARS EXPERIENCE · <a class="hero-link" href="https://www.linkedin.com/in/mohamedanas22" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a></div>
       </div>
       <div class="skills-row" id="skillsRow" aria-label="Three technical skills"></div>
     </div>
@@ -730,6 +736,8 @@
     const PROFILE = {
       name: "Anas",
       role: "Software Engineer",
+      experience: "~3 years experience",
+      linkedin: "https://www.linkedin.com/in/mohamedanas22",
       skills: [
         { id: "frontend", label: "Frontend", logos: ["react", "node", "claude"] },
         { id: "backend", label: "Backend", logos: ["node", "python", "rust"] },
@@ -750,7 +758,7 @@
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById("noteName").textContent = PROFILE.name;
-    document.getElementById("heroNameRole").textContent = `${PROFILE.name.toUpperCase()} · ${PROFILE.role.toUpperCase()}`;
+    document.getElementById("heroNameRole").innerHTML = `${PROFILE.name.toUpperCase()} · ${PROFILE.role.toUpperCase()} · ${PROFILE.experience.toUpperCase()} · <a class="hero-link" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>`;
 
     const skillsRow = document.getElementById("skillsRow");
     let activeSkillId = null;
