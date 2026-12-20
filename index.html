@@ -136,17 +136,15 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      text-decoration: none;
       cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      transition: transform 0.15s ease, color 0.15s ease;
+      transition: transform 0.15s ease, color 0.2s ease;
     }
-    .hold-contact-btn:hover { transform: translateY(-1px); }
+    .hold-contact-btn:hover { transform: translateY(-1px); color: var(--oat); }
     .hold-contact-btn:active { transform: scale(0.97); }
     .hold-fill {
       position: absolute;
@@ -157,16 +155,15 @@
       background: var(--tomato);
       z-index: 0;
       pointer-events: none;
+      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .hold-fill.resetting {
-      transition: width 0.25s ease-out;
+    .hold-contact-btn:hover .hold-fill,
+    .hold-contact-btn:focus-visible .hold-fill {
+      width: 100%;
     }
     .hold-label {
       position: relative;
       z-index: 1;
-    }
-    .hold-contact-btn.filled-text {
-      color: var(--oat);
     }
 
     .brand-logo {
@@ -647,10 +644,10 @@
 
   <main class="hero-frame" aria-label="Anas personal profile card">
     <header class="top-nav">
-      <button class="hold-contact-btn" id="contactHoldBtn" type="button" title="Hold for 2 seconds to email anazmohamed222@gmail.com" aria-label="Hold for 2 seconds to email anazmohamed222@gmail.com">
+      <a class="hold-contact-btn" id="contactHoldBtn" href="mailto:anazmohamed222@gmail.com" aria-label="Email anazmohamed222@gmail.com">
         <span class="hold-fill" id="contactHoldFill"></span>
         <span class="hold-label" id="contactHoldLabel">CONTACT ME</span>
-      </button>
+      </a>
 
       <div class="brand-logo" aria-label="Anas wordmark">anas<span style="color:var(--tomato);">.</span></div>
 
@@ -814,66 +811,6 @@
       const cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
       applyTheme(cur === "dark" ? "light" : "dark");
     });
-
-    // Hold-to-Send Contact Me Button (2 seconds -> mailto:anazmohamed222@gmail.com)
-    const contactBtn = document.getElementById("contactHoldBtn");
-    const contactFill = document.getElementById("contactHoldFill");
-    const HOLD_DURATION = 2000;
-    let holdStart = 0;
-    let holdRaf = null;
-    let holdCompleted = false;
-
-    function startHold(e) {
-      if (e.type === "keydown" && (e.key !== " " && e.key !== "Enter")) return;
-      if (e.type === "keydown" && e.repeat) return;
-      if (holdRaf || holdCompleted) return;
-      contactFill.classList.remove("resetting");
-      holdStart = performance.now();
-
-      function step(now) {
-        const elapsed = now - holdStart;
-        const p = Math.min(1, elapsed / HOLD_DURATION);
-        contactFill.style.width = (p * 100).toFixed(2) + "%";
-        contactBtn.classList.toggle("filled-text", p > 0.42);
-
-        if (p >= 1) {
-          holdRaf = null;
-          holdCompleted = true;
-          const mailLink = document.createElement("a");
-          mailLink.href = "mailto:anazmohamed222@gmail.com";
-          mailLink.click();
-          setTimeout(() => {
-            holdCompleted = false;
-            contactFill.classList.add("resetting");
-            contactFill.style.width = "0%";
-            contactBtn.classList.remove("filled-text");
-          }, 1200);
-          return;
-        }
-
-        holdRaf = requestAnimationFrame(step);
-      }
-      holdRaf = requestAnimationFrame(step);
-    }
-
-    function cancelHold() {
-      if (holdRaf) {
-        cancelAnimationFrame(holdRaf);
-        holdRaf = null;
-      }
-      if (!holdCompleted) {
-        contactFill.classList.add("resetting");
-        contactFill.style.width = "0%";
-        contactBtn.classList.remove("filled-text");
-      }
-    }
-
-    contactBtn.addEventListener("pointerdown", startHold);
-    contactBtn.addEventListener("pointerup", cancelHold);
-    contactBtn.addEventListener("pointerleave", cancelHold);
-    contactBtn.addEventListener("pointercancel", cancelHold);
-    contactBtn.addEventListener("keydown", startHold);
-    contactBtn.addEventListener("keyup", cancelHold);
 
     // High-resolution inline SVG data URIs for mini cards
     function miniThumb(bg, accent, ink) {
