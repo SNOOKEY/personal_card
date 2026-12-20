@@ -731,12 +731,14 @@
     // PROFILE DATA & INTERACTIVE SKILLS
     // =========================================================================
     const PROFILE = {
-      name: "Anas",
+      name: "Mohamed Anas",
+      shortName: "Anas",
       role: "Software Engineer",
-      experience: "~3 years experience",
+      experience: "~3 yrs experience",
+      location: "Bangalore, India",
       linkedin: "https://www.linkedin.com/in/mohamedanas22",
       skills: [
-        { id: "frontend", label: "Frontend", logos: ["react", "node", "claude"] },
+        { id: "frontend", label: "Frontend", logos: ["react", "js", "claude"] },
         { id: "backend", label: "Backend", logos: ["node", "python", "rust"] },
         { id: "deployment", label: "Deployment", logos: ["docker", "k8s", "aws"] }
       ]
@@ -744,18 +746,23 @@
 
     const LOGO_NAMES = {
       react: "React",
+      js: "JavaScript",
       node: "Node.js",
       claude: "Claude",
       python: "Python",
       rust: "Rust",
       docker: "Docker",
       k8s: "K8s",
-      aws: "AWS"
+      aws: "AWS",
+      ts: "TypeScript",
+      fastapi: "FastAPI",
+      postgres: "PostgreSQL",
+      git: "Git"
     };
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("noteName").textContent = PROFILE.name;
-    document.getElementById("heroNameRole").innerHTML = `${PROFILE.name.toUpperCase()} · ${PROFILE.role.toUpperCase()} · ${PROFILE.experience.toUpperCase()} · <a class="hero-link" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>`;
+    document.getElementById("noteName").textContent = PROFILE.shortName;
+    document.getElementById("heroNameRole").innerHTML = `${PROFILE.name.toUpperCase()} · ${PROFILE.role.toUpperCase()} · ${PROFILE.experience.toUpperCase()} · ${PROFILE.location.toUpperCase()} · <a class="hero-link" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>`;
 
     const skillsRow = document.getElementById("skillsRow");
     let activeSkillId = null;
@@ -1048,6 +1055,33 @@
           </defs>
           <circle cx="60" cy="60" r="52" fill="url(#agbg-${uid})" stroke="#1D4A35" stroke-width="3"/>
           <path d="M60 22 L88 90 L72 90 L66 74 L54 74 L48 90 L32 90 Z M60 44 L55 62 L65 62 Z" fill="url(#ag-${uid})" fill-rule="evenodd"/>${gloss}`;
+      } else if (logo === "ts") {
+        shadow = "#3178C6";
+        inner = `
+          <defs><radialGradient id="lg-${uid}" cx="30%" cy="22%" r="78%"><stop offset="0%" stop-color="#69B1FF"/><stop offset="55%" stop-color="#3178C6"/><stop offset="100%" stop-color="#1B4D89"/></radialGradient></defs>
+          <rect x="10" y="10" width="100" height="100" rx="24" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <text x="64" y="90" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="46" fill="#FFF">TS</text>${gloss}`;
+      } else if (logo === "fastapi") {
+        shadow = "#009688";
+        inner = `
+          <defs><radialGradient id="lg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#4DE3D3"/><stop offset="55%" stop-color="#009688"/><stop offset="100%" stop-color="#005C53"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="52" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <polygon points="64,22 36,64 56,64 52,98 84,54 64,54" fill="#FFF"/>${gloss}`;
+      } else if (logo === "postgres") {
+        shadow = "#336791";
+        inner = `
+          <defs><radialGradient id="lg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#76AEE0"/><stop offset="55%" stop-color="#336791"/><stop offset="100%" stop-color="#1B3D59"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="52" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <ellipse cx="60" cy="40" rx="26" ry="11" fill="none" stroke="#FFF" stroke-width="4.5"/>
+          <path d="M34 40 V78 C34 84 46 89 60 89 C74 89 86 84 86 78 V40" fill="none" stroke="#FFF" stroke-width="4.5"/>
+          <path d="M34 59 C34 65 46 70 60 70 C74 70 86 65 86 59" fill="none" stroke="#FFF" stroke-width="4"/>${gloss}`;
+      } else if (logo === "git") {
+        shadow = "#F05032";
+        inner = `
+          <defs><radialGradient id="lg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#FF947D"/><stop offset="55%" stop-color="#F05032"/><stop offset="100%" stop-color="#AD2B13"/></radialGradient></defs>
+          <rect x="20" y="20" width="80" height="80" rx="18" transform="rotate(45 60 60)" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <g stroke="#FFF" stroke-width="5" stroke-linecap="round"><line x1="60" y1="36" x2="60" y2="84"/><line x1="60" y1="54" x2="76" y2="70"/></g>
+          <circle cx="60" cy="36" r="6" fill="#FFF"/><circle cx="60" cy="82" r="6" fill="#FFF"/><circle cx="76" cy="70" r="6" fill="#FFF"/>${gloss}`;
       } else {
         shadow = "#3776AB";
         inner = `
@@ -1103,33 +1137,34 @@
       engine.gravity.y = 1.1;
 
       const specs = [
-        { type: "card", w: 230, h: 148, r: 16, label: "PROFILE CARD", img: miniThumb("#F7F2E8", "#F2462E", "#1D4A35") },
-        { type: "card", w: 230, h: 148, r: 16, label: "WEB BUILDS", img: miniThumb("#1D4A35", "#EEE5D4", "#F7F2E8") },
-        { type: "card", w: 230, h: 148, r: 16, label: "UI SYSTEMS", img: miniThumb("#F7F2E8", "#1D4A35", "#1D4A35") },
-        { type: "pill", w: 164, h: 46, r: 23, label: "FRONTEND", cls: "periwinkle", textFlip: true },
-        { type: "pill", w: 164, h: 46, r: 23, label: "BACKEND", cls: "pink", textFlip: true },
-        { type: "pill", w: 178, h: 46, r: 23, label: "DEPLOYMENT", cls: "black", textFlip: true },
-        { type: "pill", w: 158, h: 46, r: 23, label: "ACE OF TRADES", cls: "outline", textFlip: true },
+        { type: "card", w: 230, h: 148, r: 16, label: "VLLM ON K8S", img: miniThumb("#F7F2E8", "#F2462E", "#1D4A35") },
+        { type: "card", w: 230, h: 148, r: 16, label: "VOICE AGENT API", img: miniThumb("#1D4A35", "#EEE5D4", "#F7F2E8") },
+        { type: "card", w: 230, h: 148, r: 16, label: "AWS EKS & GITOPS", img: miniThumb("#F7F2E8", "#1D4A35", "#1D4A35") },
+        { type: "pill", w: 158, h: 46, r: 23, label: "FRONTEND", cls: "periwinkle", textFlip: true },
+        { type: "pill", w: 154, h: 46, r: 23, label: "BACKEND", cls: "pink", textFlip: true },
+        { type: "pill", w: 172, h: 46, r: 23, label: "DEPLOYMENT", cls: "black", textFlip: true },
+        { type: "pill", w: 168, h: 46, r: 23, label: "FASTAPI & APIS", cls: "outline", textFlip: true },
         { type: "play", w: 62, h: 62, circle: true, cls: "pink" },
         { type: "play", w: 62, h: 62, circle: true, cls: "sky" },
         { type: "capsule", w: 48, h: 112, r: 24 },
         { type: "dots", w: 92, h: 92, r: 16 },
         { type: "sticky", w: 132, h: 102, r: 12, textFlip: true },
         { type: "orb", w: 196, h: 196, circle: true },
-        { type: "jelly", kind: "ring", color: "#F2462E", light: "#FF8C7A", dark: "#B02512", w: 70, h: 70, circle: true },
-        { type: "jelly", kind: "ring", color: "#1D4A35", light: "#4E8D6E", dark: "#0E291C", w: 66, h: 66, circle: true },
-        { type: "jelly", kind: "star", color: "#E89B2D", light: "#FFD17A", dark: "#A8660C", w: 72, h: 72, circle: true },
-        { type: "jelly", kind: "star", color: "#3D7A5A", light: "#77B895", dark: "#1B422E", w: 64, h: 64, circle: true },
-        { type: "jelly", kind: "heart", color: "#F2462E", light: "#FF9282", dark: "#A82311", w: 68, h: 68, circle: true },
-        { type: "jelly", kind: "heart", color: "#1D4A35", light: "#569677", dark: "#0E291C", w: 66, h: 66, circle: true },
-        { type: "jelly", kind: "bean", color: "#F2462E", light: "#FF9A8A", dark: "#B02512", w: 74, h: 50, r: 25 },
-        { type: "logo-jelly", logo: "docker", w: 84, h: 84, circle: true },
-        { type: "logo-jelly", logo: "k8s", w: 82, h: 82, circle: true },
-        { type: "logo-jelly", logo: "js", w: 76, h: 76, r: 18 },
-        { type: "logo-jelly", logo: "react", w: 82, h: 82, circle: true },
-        { type: "logo-jelly", logo: "python", w: 82, h: 82, circle: true },
-        { type: "logo-jelly", logo: "claude", w: 80, h: 80, circle: true },
-        { type: "logo-jelly", logo: "agy", w: 80, h: 80, circle: true }
+        { type: "jelly", kind: "ring", color: "#F2462E", light: "#FF8C7A", dark: "#B02512", w: 68, h: 68, circle: true },
+        { type: "jelly", kind: "star", color: "#E89B2D", light: "#FFD17A", dark: "#A8660C", w: 70, h: 70, circle: true },
+        { type: "jelly", kind: "heart", color: "#F2462E", light: "#FF9282", dark: "#A82311", w: 66, h: 66, circle: true },
+        { type: "jelly", kind: "bean", color: "#1D4A35", light: "#569677", dark: "#0E291C", w: 70, h: 48, r: 24 },
+        { type: "logo-jelly", logo: "docker", w: 82, h: 82, circle: true },
+        { type: "logo-jelly", logo: "k8s", w: 80, h: 80, circle: true },
+        { type: "logo-jelly", logo: "js", w: 74, h: 74, r: 18 },
+        { type: "logo-jelly", logo: "react", w: 80, h: 80, circle: true },
+        { type: "logo-jelly", logo: "python", w: 80, h: 80, circle: true },
+        { type: "logo-jelly", logo: "claude", w: 78, h: 78, circle: true },
+        { type: "logo-jelly", logo: "agy", w: 78, h: 78, circle: true },
+        { type: "logo-jelly", logo: "ts", w: 74, h: 74, r: 18 },
+        { type: "logo-jelly", logo: "fastapi", w: 78, h: 78, circle: true },
+        { type: "logo-jelly", logo: "postgres", w: 78, h: 78, circle: true },
+        { type: "logo-jelly", logo: "git", w: 78, h: 78, circle: true }
       ];
 
       const totalArea = specs.reduce((acc, s) => acc + (s.circle ? Math.PI * (s.w / 2) ** 2 : s.w * s.h), 0);
