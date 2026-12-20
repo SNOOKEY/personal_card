@@ -257,8 +257,7 @@
       pointer-events: none;
     }
     .hero-center canvas,
-    .hero-skill-badge,
-    .skill-drawer { pointer-events: auto; }
+    .hero-skill-badge { pointer-events: auto; }
 
     .headline-wrap {
       position: relative;
@@ -388,7 +387,8 @@
       gap: 8px;
     }
     .hero-skill-badge {
-      padding: 6px 14px;
+      height: 36px;
+      padding: 0 16px;
       border-radius: 999px;
       border: 1.5px solid var(--ink);
       background: var(--cream-elev);
@@ -398,50 +398,25 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       transform: translateY(20px);
       opacity: 0;
       animation: icomatReveal 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0.38s) 1 forwards;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, padding 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .hero-skill-badge.active {
       background: var(--ink);
       color: var(--cream);
+      padding: 0 14px;
     }
-
-    .skill-drawer {
-      margin-top: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--ink);
-      background: var(--cream-elev);
-      box-shadow: var(--shadow-card);
-      opacity: 0;
-      transform: translateY(-6px) scale(0.96);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .skill-drawer.open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-    .skill-logo-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-    .skill-logo-chip svg {
-      width: 20px;
-      height: 20px;
+    .hero-skill-badge svg {
+      width: 22px;
+      height: 22px;
       display: block;
+      flex-shrink: 0;
     }
 
     /* Caveat notes */
@@ -734,7 +709,6 @@
         <div class="hero-role" id="heroNameRole">ANAS · SOFTWARE ENGINEER</div>
       </div>
       <div class="skills-row" id="skillsRow" aria-label="Three technical skills"></div>
-      <div class="skill-drawer" id="skillDrawer" aria-live="polite"></div>
     </div>
 
     <div class="pile-stage" id="pileStage" aria-label="Interactive physics collage"></div>
@@ -779,24 +753,20 @@
     document.getElementById("heroNameRole").textContent = `${PROFILE.name.toUpperCase()} · ${PROFILE.role.toUpperCase()}`;
 
     const skillsRow = document.getElementById("skillsRow");
-    const skillDrawer = document.getElementById("skillDrawer");
     let activeSkillId = null;
 
-    function toggleSkill(skill) {
-      if (activeSkillId === skill.id) {
-        activeSkillId = null;
-        skillDrawer.classList.remove("open");
-        skillsRow.querySelectorAll(".hero-skill-badge").forEach((b) => b.classList.remove("active"));
-        return;
-      }
-      activeSkillId = skill.id;
-      skillsRow.querySelectorAll(".hero-skill-badge").forEach((b) => {
-        b.classList.toggle("active", b.dataset.skill === skill.id);
+    function renderSkills() {
+      skillsRow.querySelectorAll(".hero-skill-badge").forEach((btn) => {
+        const skill = PROFILE.skills.find((s) => s.id === btn.dataset.skill);
+        const isActive = activeSkillId === skill.id;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-expanded", String(isActive));
+        if (isActive) {
+          btn.innerHTML = skill.logos.map((logo) => makeLogoJellySVG(logo, true)).join("");
+        } else {
+          btn.textContent = skill.label;
+        }
       });
-      skillDrawer.innerHTML = skill.logos.map((logo) => `
-        <span class="skill-logo-chip">${makeLogoJellySVG(logo, true)}<span>${LOGO_NAMES[logo] || logo}</span></span>
-      `).join("");
-      skillDrawer.classList.add("open");
     }
 
     PROFILE.skills.forEach((skill, idx) => {
@@ -806,7 +776,11 @@
       btn.dataset.skill = skill.id;
       btn.style.setProperty("--d", `${(0.38 + idx * 0.07).toFixed(2)}s`);
       btn.textContent = skill.label;
-      btn.addEventListener("click", () => toggleSkill(skill));
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", () => {
+        activeSkillId = activeSkillId === skill.id ? null : skill.id;
+        renderSkills();
+      });
       skillsRow.appendChild(btn);
     });
 
@@ -893,9 +867,24 @@
     contactBtn.addEventListener("keydown", startHold);
     contactBtn.addEventListener("keyup", cancelHold);
 
-    // Inline SVG data URIs for mini cards (zero external assets)
+    // High-resolution inline SVG data URIs for mini cards
     function miniThumb(bg, accent, ink) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="${bg}"/><rect width="400" height="24" fill="${ink}" opacity="0.08"/><circle cx="16" cy="12" r="4" fill="${ink}" opacity="0.3"/><circle cx="30" cy="12" r="4" fill="${ink}" opacity="0.3"/><rect x="28" y="65" width="160" height="22" rx="11" fill="${ink}"/><rect x="28" y="98" width="120" height="22" rx="11" fill="${accent}"/><rect x="28" y="140" width="90" height="28" rx="14" fill="${ink}"/><circle cx="295" cy="135" r="65" fill="${accent}" opacity="0.88"/></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${accent}" stop-opacity="0.16"/></linearGradient>
+          <radialGradient id="orb" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff" stop-opacity="0.65"/><stop offset="55%" stop-color="${accent}"/><stop offset="100%" stop-color="${ink}" stop-opacity="0.5"/></radialGradient>
+        </defs>
+        <rect width="640" height="400" fill="url(#cg)"/>
+        <rect width="640" height="36" fill="${ink}" opacity="0.08"/>
+        <circle cx="24" cy="18" r="5.5" fill="${ink}" opacity="0.35"/><circle cx="44" cy="18" r="5.5" fill="${ink}" opacity="0.35"/><circle cx="64" cy="18" r="5.5" fill="${ink}" opacity="0.35"/>
+        <rect x="44" y="88" width="240" height="28" rx="14" fill="${ink}"/>
+        <rect x="44" y="132" width="180" height="28" rx="14" fill="${accent}"/>
+        <rect x="44" y="180" width="210" height="12" rx="6" fill="${ink}" opacity="0.28"/>
+        <rect x="44" y="204" width="160" height="12" rx="6" fill="${ink}" opacity="0.2"/>
+        <rect x="44" y="242" width="136" height="42" rx="21" fill="${ink}"/>
+        <circle cx="470" cy="215" r="108" fill="url(#orb)"/>
+        <ellipse cx="440" cy="165" rx="44" ry="20" transform="rotate(-24 440 165)" fill="#fff" opacity="0.32"/>
+      </svg>`;
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
@@ -1031,84 +1020,103 @@
       `;
     }
 
-    // Tech Logo SVG Builder (Docker, K8s, JS, React, Python, Node, Rust, AWS, Claude, AGY)
+    // High-Resolution Glossy Tech Logo SVG Builder
     function makeLogoJellySVG(logo, flat = false) {
       const uid = ++jellyUid;
       let inner = "";
       let shadow = "#1D4A35";
+      const gloss = `<ellipse cx="42" cy="26" rx="22" ry="9" transform="rotate(-18 42 26)" fill="#FFFFFF" opacity="0.28" pointer-events="none"/>`;
       if (logo === "docker") {
         shadow = "#2496ED";
         inner = `
-          <defs><radialGradient id="lg-${uid}" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="#7CC6FF"/><stop offset="55%" stop-color="#2496ED"/><stop offset="100%" stop-color="#1162A8"/></radialGradient></defs>
-          <g fill="url(#lg-${uid})">
-            <rect x="24" y="34" width="12" height="10" rx="2"/><rect x="38" y="34" width="12" height="10" rx="2"/><rect x="52" y="34" width="12" height="10" rx="2"/>
-            <rect x="38" y="22" width="12" height="10" rx="2"/><rect x="52" y="22" width="12" height="10" rx="2"/>
-            <path d="M12 48 H78 C84 48 88 40 92 36 C96 42 93 52 86 58 C78 72 60 80 42 80 C20 80 10 64 12 48 Z"/>
-          </g><circle cx="28" cy="60" r="3" fill="#FFF"/>`;
+          <defs><radialGradient id="lg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#8FD3FF"/><stop offset="55%" stop-color="#2496ED"/><stop offset="100%" stop-color="#0E5394"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="52" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <g fill="#FFFFFF" opacity="0.96">
+            <rect x="34" y="46" width="11" height="9" rx="2"/><rect x="47" y="46" width="11" height="9" rx="2"/><rect x="60" y="46" width="11" height="9" rx="2"/>
+            <rect x="47" y="35" width="11" height="9" rx="2"/><rect x="60" y="35" width="11" height="9" rx="2"/>
+            <path d="M22 58 H84 C89 58 93 51 96 47 C100 53 97 63 91 69 C83 82 67 89 50 89 C30 89 20 74 22 58 Z"/>
+          </g>
+          <circle cx="38" cy="70" r="3" fill="#0E5394"/>${gloss}`;
       } else if (logo === "k8s") {
         shadow = "#326CE5";
         inner = `
-          <defs><radialGradient id="lg-${uid}" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="#84ADFF"/><stop offset="55%" stop-color="#326CE5"/><stop offset="100%" stop-color="#193F99"/></radialGradient></defs>
-          <g fill="url(#lg-${uid})" stroke="#FFF" stroke-width="2.5" stroke-linejoin="round"><polygon points="50,8 82,24 90,58 68,86 32,86 10,58 18,24"/></g>
-          <circle cx="50" cy="50" r="16" fill="none" stroke="#FFF" stroke-width="4.5"/>
-          <g stroke="#FFF" stroke-width="4.5" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="78"/><line x1="25" y1="36" x2="75" y2="64"/><line x1="75" y1="36" x2="25" y2="64"/></g>
-          <circle cx="50" cy="50" r="6" fill="#326CE5" stroke="#FFF" stroke-width="2.5"/>`;
+          <defs><radialGradient id="lg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#84ADFF"/><stop offset="55%" stop-color="#326CE5"/><stop offset="100%" stop-color="#15378A"/></radialGradient></defs>
+          <polygon points="60,8 98,27 108,68 82,102 38,102 12,68 22,27" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="60" cy="60" r="20" fill="none" stroke="#FFF" stroke-width="5"/>
+          <g stroke="#FFF" stroke-width="5" stroke-linecap="round">
+            <line x1="60" y1="24" x2="60" y2="96"/><line x1="29" y1="42" x2="91" y2="78"/><line x1="91" y1="42" x2="29" y2="78"/>
+          </g>
+          <circle cx="60" cy="60" r="7.5" fill="#326CE5" stroke="#FFF" stroke-width="3"/>${gloss}`;
       } else if (logo === "js") {
         shadow = "#D9B814";
         inner = `
-          <defs><radialGradient id="lg-${uid}" cx="30%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFF080"/><stop offset="55%" stop-color="#F7DF1E"/><stop offset="100%" stop-color="#C9A800"/></radialGradient></defs>
-          <rect x="10" y="10" width="80" height="80" rx="18" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
-          <text x="53" y="74" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="40" fill="#1D4A35">JS</text>`;
+          <defs><radialGradient id="lg-${uid}" cx="30%" cy="22%" r="78%"><stop offset="0%" stop-color="#FFF599"/><stop offset="55%" stop-color="#F7DF1E"/><stop offset="100%" stop-color="#C4A000"/></radialGradient></defs>
+          <rect x="10" y="10" width="100" height="100" rx="24" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <text x="64" y="90" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="48" fill="#1D4A35">JS</text>${gloss}`;
       } else if (logo === "react") {
         shadow = "#22B8CF";
         inner = `
-          <defs><radialGradient id="lg-${uid}" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="#B0F3FF"/><stop offset="55%" stop-color="#22B8CF"/><stop offset="100%" stop-color="#0E7490"/></radialGradient></defs>
-          <circle cx="50" cy="50" r="40" fill="#1D4A35" stroke="#1D4A35" stroke-width="2"/>
-          <g fill="none" stroke="url(#lg-${uid})" stroke-width="4.2"><ellipse cx="50" cy="50" rx="30" ry="11.5"/><ellipse cx="50" cy="50" rx="30" ry="11.5" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="30" ry="11.5" transform="rotate(120 50 50)"/></g>
-          <circle cx="50" cy="50" r="6.5" fill="#61DAFB"/>`;
+          <defs><radialGradient id="lg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#285C43"/><stop offset="100%" stop-color="#112D20"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="52" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <g fill="none" stroke="#61DAFB" stroke-width="4.8">
+            <ellipse cx="60" cy="60" rx="36" ry="13.5"/>
+            <ellipse cx="60" cy="60" rx="36" ry="13.5" transform="rotate(60 60 60)"/>
+            <ellipse cx="60" cy="60" rx="36" ry="13.5" transform="rotate(120 60 60)"/>
+          </g>
+          <circle cx="60" cy="60" r="7.5" fill="#61DAFB"/>${gloss}`;
       } else if (logo === "node") {
         shadow = "#3C873A";
         inner = `
-          <defs><radialGradient id="lg-${uid}" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="#8CE08A"/><stop offset="55%" stop-color="#3C873A"/><stop offset="100%" stop-color="#215720"/></radialGradient></defs>
-          <polygon points="50,8 86,29 86,71 50,92 14,71 14,29" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3" stroke-linejoin="round"/>
-          <text x="50" y="61" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="28" fill="#FFF">JS</text>`;
+          <defs><radialGradient id="lg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#8CE08A"/><stop offset="55%" stop-color="#3C873A"/><stop offset="100%" stop-color="#1B4D1A"/></radialGradient></defs>
+          <polygon points="60,8 104,34 104,86 60,112 16,86 16,34" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3" stroke-linejoin="round"/>
+          <text x="60" y="72" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="32" fill="#FFF">NODE</text>${gloss}`;
       } else if (logo === "claude") {
         shadow = "#D97757";
         inner = `
-          <defs><radialGradient id="lg-${uid}" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="#FFB299"/><stop offset="55%" stop-color="#D97757"/><stop offset="100%" stop-color="#A3482B"/></radialGradient></defs>
-          <circle cx="50" cy="50" r="40" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="2.5"/>
-          <g stroke="#FFF" stroke-width="6.5" stroke-linecap="round">
-            <line x1="50" y1="22" x2="50" y2="78"/><line x1="26" y1="36" x2="74" y2="64"/><line x1="74" y1="36" x2="26" y2="64"/>
-            <line x1="34" y1="26" x2="66" y2="74"/><line x1="66" y1="26" x2="34" y2="74"/>
-          </g>`;
+          <defs><radialGradient id="lg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFB9A1"/><stop offset="55%" stop-color="#D97757"/><stop offset="100%" stop-color="#9E4123"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="52" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <g stroke="#FFF" stroke-width="7.5" stroke-linecap="round">
+            <line x1="60" y1="26" x2="60" y2="94"/><line x1="30" y1="43" x2="90" y2="77"/><line x1="90" y1="43" x2="30" y2="77"/>
+            <line x1="41" y1="31" x2="79" y2="89"/><line x1="79" y1="31" x2="41" y2="89"/>
+          </g>${gloss}`;
       } else if (logo === "rust") {
         shadow = "#CE422B";
         inner = `
-          <circle cx="50" cy="50" r="38" fill="#CE422B" stroke="#1D4A35" stroke-width="3"/>
-          <circle cx="50" cy="50" r="24" fill="none" stroke="#FFF" stroke-width="5" stroke-dasharray="10 5"/>
-          <text x="50" y="60" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="30" fill="#FFF">R</text>`;
+          <defs><radialGradient id="lg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#FF7F6B"/><stop offset="55%" stop-color="#CE422B"/><stop offset="100%" stop-color="#8A2110"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="50" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <circle cx="60" cy="60" r="31" fill="none" stroke="#FFF" stroke-width="6" stroke-dasharray="12 6"/>
+          <text x="60" y="72" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="36" fill="#FFF">R</text>${gloss}`;
       } else if (logo === "aws") {
         shadow = "#FF9900";
         inner = `
-          <rect x="10" y="16" width="80" height="68" rx="18" fill="#232F3E" stroke="#1D4A35" stroke-width="2.5"/>
-          <text x="50" y="54" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="24" fill="#FFF">aws</text>
-          <path d="M26 64 Q50 76 74 63" fill="none" stroke="#FF9900" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M68 60 L75 63 L71 70" fill="none" stroke="#FF9900" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+          <defs><linearGradient id="lg-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#35475E"/><stop offset="100%" stop-color="#1A2430"/></linearGradient></defs>
+          <rect x="10" y="18" width="100" height="84" rx="22" fill="url(#lg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <text x="60" y="64" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="28" fill="#FFF">aws</text>
+          <path d="M30 76 Q60 92 90 75" fill="none" stroke="#FF9900" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M82 71 L91 75 L86 84" fill="none" stroke="#FF9900" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>${gloss}`;
       } else if (logo === "agy") {
         shadow = "#6D86F2";
         inner = `
-          <defs><linearGradient id="ag-${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6D86F2"/><stop offset="100%" stop-color="#F2462E"/></linearGradient></defs>
-          <circle cx="50" cy="50" r="40" fill="#1D4A35" stroke="#1D4A35" stroke-width="2.5"/>
-          <path d="M50 18 L74 74 L61 74 L56 61 L44 61 L39 74 L26 74 Z M50 36 L46 51 L54 51 Z" fill="url(#ag-${uid})" fill-rule="evenodd"/>`;
+          <defs>
+            <radialGradient id="agbg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#285C43"/><stop offset="100%" stop-color="#112D20"/></radialGradient>
+            <linearGradient id="ag-${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#84A0FF"/><stop offset="100%" stop-color="#F2462E"/></linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" fill="url(#agbg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <path d="M60 22 L88 90 L72 90 L66 74 L54 74 L48 90 L32 90 Z M60 44 L55 62 L65 62 Z" fill="url(#ag-${uid})" fill-rule="evenodd"/>${gloss}`;
       } else {
         shadow = "#3776AB";
         inner = `
-          <defs><linearGradient id="py1-${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6EB2EA"/><stop offset="100%" stop-color="#2B5B84"/></linearGradient><linearGradient id="py2-${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFE873"/><stop offset="100%" stop-color="#D9A31C"/></linearGradient></defs>
-          <path d="M49 12 C32 12 33 20 33 20 L33 29 L50 29 L50 32 L25 32 C25 32 14 31 14 48 C14 65 23 64 23 64 L29 64 L29 55 C29 55 29 46 38 46 L56 46 C56 46 65 46 65 37 L65 21 C65 21 66 12 49 12 Z" fill="url(#py1-${uid})"/><circle cx="40" cy="20" r="3" fill="#FFF"/>
-          <path d="M51 88 C68 88 67 80 67 80 L67 71 L50 71 L50 68 L75 68 C75 68 86 69 86 52 C86 35 77 36 77 36 L71 36 L71 45 C71 45 71 54 62 54 L44 54 C44 54 35 54 35 63 L35 79 C35 79 34 88 51 88 Z" fill="url(#py2-${uid})"/><circle cx="60" cy="80" r="3" fill="#FFF"/>`;
+          <defs>
+            <radialGradient id="pybg-${uid}" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E8DFCE"/></radialGradient>
+            <linearGradient id="py1-${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6EB2EA"/><stop offset="100%" stop-color="#2B5B84"/></linearGradient>
+            <linearGradient id="py2-${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFE873"/><stop offset="100%" stop-color="#D9A31C"/></linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" fill="url(#pybg-${uid})" stroke="#1D4A35" stroke-width="3"/>
+          <path d="M59 22 C43 22 44 29 44 29 L44 37 L60 37 L60 40 L37 40 C37 40 26 39 26 55 C26 71 35 70 35 70 L40 70 L40 62 C40 62 40 53 49 53 L66 53 C66 53 74 53 74 44 L74 30 C74 30 75 22 59 22 Z" fill="url(#py1-${uid})"/><circle cx="50" cy="30" r="3" fill="#FFF"/>
+          <path d="M61 98 C77 98 76 91 76 91 L76 83 L60 83 L60 80 L83 80 C83 80 94 81 94 65 C94 49 85 50 85 50 L80 50 L80 58 C80 58 80 67 71 67 L54 67 C54 67 46 67 46 76 L46 90 C46 90 45 98 61 98 Z" fill="url(#py2-${uid})"/><circle cx="70" cy="90" r="3" fill="#FFF"/>${gloss}`;
       }
-      const style = flat ? "" : ` style="filter: drop-shadow(0 8px 14px ${shadow}55);"`;
-      return `<svg viewBox="0 0 100 100"${style}>${inner}</svg>`;
+      const style = flat ? "" : ` style="filter: drop-shadow(0 10px 18px ${shadow}55);"`;
+      return `<svg viewBox="0 0 120 120"${style}>${inner}</svg>`;
     }
 
     // Matter.js Physics Pile
@@ -1170,13 +1178,13 @@
         { type: "jelly", kind: "heart", color: "#F2462E", light: "#FF9282", dark: "#A82311", w: 68, h: 68, circle: true },
         { type: "jelly", kind: "heart", color: "#1D4A35", light: "#569677", dark: "#0E291C", w: 66, h: 66, circle: true },
         { type: "jelly", kind: "bean", color: "#F2462E", light: "#FF9A8A", dark: "#B02512", w: 74, h: 50, r: 25 },
-        { type: "logo-jelly", logo: "docker", w: 76, h: 76, circle: true },
-        { type: "logo-jelly", logo: "k8s", w: 74, h: 74, circle: true },
-        { type: "logo-jelly", logo: "js", w: 68, h: 68, r: 15 },
-        { type: "logo-jelly", logo: "react", w: 74, h: 74, circle: true },
-        { type: "logo-jelly", logo: "python", w: 74, h: 74, circle: true },
-        { type: "logo-jelly", logo: "claude", w: 72, h: 72, circle: true },
-        { type: "logo-jelly", logo: "agy", w: 72, h: 72, circle: true }
+        { type: "logo-jelly", logo: "docker", w: 84, h: 84, circle: true },
+        { type: "logo-jelly", logo: "k8s", w: 82, h: 82, circle: true },
+        { type: "logo-jelly", logo: "js", w: 76, h: 76, r: 18 },
+        { type: "logo-jelly", logo: "react", w: 82, h: 82, circle: true },
+        { type: "logo-jelly", logo: "python", w: 82, h: 82, circle: true },
+        { type: "logo-jelly", logo: "claude", w: 80, h: 80, circle: true },
+        { type: "logo-jelly", logo: "agy", w: 80, h: 80, circle: true }
       ];
 
       const totalArea = specs.reduce((acc, s) => acc + (s.circle ? Math.PI * (s.w / 2) ** 2 : s.w * s.h), 0);
