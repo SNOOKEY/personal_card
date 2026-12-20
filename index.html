@@ -10,31 +10,37 @@
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #c5cffd;
-      --cream: #fbf8f1;
-      --cream-elev: #ffffff;
-      --ink: #111111;
-      --muted: #5e5c66;
-      --periwinkle: #a9bbfa;
-      --sky: #8fb0f7;
-      --pink: #f8b6d2;
-      --deep-pink: #f28fb9;
-      --doodle-blue: #6d86f2;
+      --oat: #EEE5D4;
+      --oat-elev: #F7F2E8;
+      --forest: #1D4A35;
+      --forest-soft: #2B654A;
+      --tomato: #F2462E;
+
+      --bg-page: var(--forest);
+      --cream: var(--oat);
+      --cream-elev: var(--oat-elev);
+      --ink: var(--forest);
+      --muted: #4A6F5D;
+      --periwinkle: var(--forest);
+      --sky: var(--forest-soft);
+      --pink: var(--tomato);
+      --deep-pink: var(--tomato);
+      --doodle-blue: var(--forest);
       --border: 2.5px solid var(--ink);
       --frame-radius: 30px;
       --frame-margin: 24px;
-      --shadow-card: 0 10px 24px rgba(24, 34, 78, 0.14);
+      --shadow-card: 0 10px 24px rgba(15, 41, 29, 0.16);
       --font-serif: 'Instrument Serif', Georgia, serif;
       --font-sans: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-hand: 'Caveat', cursive;
     }
 
     html[data-theme="dark"] {
-      --bg-page: #14172b;
-      --cream: #1c1d24;
-      --cream-elev: #262833;
-      --ink: #f6f4ee;
-      --muted: #a6a5b2;
+      --bg-page: #10291D;
+      --cream: #183C2B;
+      --cream-elev: #214E39;
+      --ink: #EEE5D4;
+      --muted: #B9CBBF;
       --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
@@ -66,9 +72,9 @@
       filter: blur(80px);
       opacity: 0.72;
     }
-    .bg-glow-1 { width: 520px; height: 520px; top: -120px; left: -80px; background: rgba(255, 255, 255, 0.75); }
-    .bg-glow-2 { width: 580px; height: 580px; bottom: -160px; right: -100px; background: rgba(255, 255, 255, 0.65); }
-    html[data-theme="dark"] .bg-glow { opacity: 0.14; }
+    .bg-glow-1 { width: 520px; height: 520px; top: -120px; left: -80px; background: rgba(238, 229, 212, 0.22); }
+    .bg-glow-2 { width: 580px; height: 580px; bottom: -160px; right: -100px; background: rgba(242, 70, 46, 0.16); }
+    html[data-theme="dark"] .bg-glow { opacity: 0.35; }
 
     .bg-curves {
       position: fixed;
@@ -80,7 +86,7 @@
     }
     .bg-curves path {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.55);
+      stroke: rgba(238, 229, 212, 0.22);
       stroke-width: 1.8;
     }
     html[data-theme="dark"] .bg-curves path {
@@ -165,8 +171,8 @@
       height: 38px;
       border-radius: 50%;
       border: 1.8px solid var(--ink);
-      background: var(--ink);
-      color: var(--cream);
+      background: var(--tomato);
+      color: var(--oat);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -407,10 +413,10 @@
       box-shadow: var(--shadow-card);
       overflow: hidden;
     }
-    .pile-pill.outline { background: var(--cream); color: var(--ink); }
-    .pile-pill.periwinkle { background: var(--periwinkle); color: #111111; }
-    .pile-pill.pink { background: var(--pink); color: #111111; }
-    .pile-pill.black { background: #111111; color: #ffffff; }
+    .pile-pill.outline { background: var(--oat-elev); color: var(--forest); }
+    .pile-pill.periwinkle { background: var(--forest); color: var(--oat); }
+    .pile-pill.pink { background: var(--tomato); color: var(--oat); }
+    .pile-pill.black { background: var(--forest-soft); color: var(--oat); }
 
     .pile-play-btn {
       border-radius: 50%;
@@ -419,17 +425,17 @@
       align-items: center;
       justify-content: center;
       box-shadow: var(--shadow-card);
-      color: #111111;
+      color: var(--oat);
       font-size: 18px;
       overflow: hidden;
     }
-    .pile-play-btn.pink { background: var(--pink); }
-    .pile-play-btn.sky { background: var(--sky); }
+    .pile-play-btn.pink { background: var(--tomato); }
+    .pile-play-btn.sky { background: var(--forest); }
 
     .pile-capsule {
       border-radius: 999px;
       border: 1.8px solid var(--ink);
-      background: var(--pink);
+      background: var(--tomato);
       box-shadow: var(--shadow-card);
       overflow: hidden;
     }
@@ -448,8 +454,8 @@
     .pile-dots-box span { width: 24%; aspect-ratio: 1; border-radius: 50%; background: var(--doodle-blue); }
 
     .pile-sticky {
-      background: #fff7d6;
-      color: #111111;
+      background: var(--oat-elev);
+      color: var(--forest);
       border: 1.8px solid var(--ink);
       border-radius: 12px;
       font-family: var(--font-hand);
@@ -543,7 +549,7 @@
     <header class="top-nav">
       <span class="nav-tag">PROFILE CARD</span>
 
-      <div class="brand-logo" aria-label="Anas wordmark">anas.</div>
+      <div class="brand-logo" aria-label="Anas wordmark">anas<span style="color:var(--tomato);">.</span></div>
 
       <div class="nav-actions">
         <button class="theme-pill" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle light or dark mode">
@@ -562,8 +568,8 @@
               ace
               <span class="orb-letter-slot">
                 <svg class="orb-arrows-svg" viewBox="0 0 80 48" aria-hidden="true">
-                  <path class="draw-path draw-d3" d="M 16 4 Q 24 22 33 38 M 26 35 L 33 39 L 36 31" stroke="#6d86f2" stroke-width="2.6" />
-                  <path class="draw-path draw-d3" d="M 64 6 Q 56 22 47 38 M 44 31 L 47 39 L 54 35" stroke="#6d86f2" stroke-width="2.6" />
+                  <path class="draw-path draw-d3" d="M 16 4 Q 24 22 33 38 M 26 35 L 33 39 L 36 31" stroke="#1D4A35" stroke-width="2.6" />
+                  <path class="draw-path draw-d3" d="M 64 6 Q 56 22 47 38 M 44 31 L 47 39 L 54 35" stroke="#1D4A35" stroke-width="2.6" />
                 </svg>
                 <canvas class="hero-orb-canvas" id="heroOrb" aria-label="Iridescent 3D orb"></canvas>
               </span>f
@@ -574,13 +580,13 @@
               <span class="wavy-phrase">
                 all
                 <svg class="wavy-svg" viewBox="0 0 220 26" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="draw-path draw-d1" d="M 4 14 Q 28 3, 52 14 T 100 14 T 148 14 T 216 12" stroke="#f28fb9" stroke-width="4.5" />
+                  <path class="draw-path draw-d1" d="M 4 14 Q 28 3, 52 14 T 100 14 T 148 14 T 216 12" stroke="#F2462E" stroke-width="4.5" />
                 </svg>
               </span>
               trad<span class="spark-letter">e<svg class="spark-svg" viewBox="0 0 60 36" aria-hidden="true">
-                <path class="draw-path draw-d2" d="M 14 26 L 6 10" stroke="#f28fb9" stroke-width="3" />
-                <path class="draw-path draw-d2" d="M 30 22 L 30 4" stroke="#f28fb9" stroke-width="3" />
-                <path class="draw-path draw-d2" d="M 46 26 L 54 10" stroke="#f28fb9" stroke-width="3" />
+                <path class="draw-path draw-d2" d="M 14 26 L 6 10" stroke="#F2462E" stroke-width="3" />
+                <path class="draw-path draw-d2" d="M 30 22 L 30 4" stroke="#F2462E" stroke-width="3" />
+                <path class="draw-path draw-d2" d="M 46 26 L 54 10" stroke="#F2462E" stroke-width="3" />
               </svg></span>s
             </span>
           </span>
@@ -848,9 +854,9 @@
       engine.gravity.y = 1.1;
 
       const specs = [
-        { type: "card", w: 230, h: 148, r: 16, label: "PROFILE CARD", img: miniThumb("#FFF4EC", "#FF6B57", "#1F1A1C") },
-        { type: "card", w: 230, h: 148, r: 16, label: "WEB BUILDS", img: miniThumb("#111315", "#C8F744", "#F6F7F2") },
-        { type: "card", w: 230, h: 148, r: 16, label: "UI SYSTEMS", img: miniThumb("#FFFFFF", "#4D96FF", "#102038") },
+        { type: "card", w: 230, h: 148, r: 16, label: "PROFILE CARD", img: miniThumb("#F7F2E8", "#F2462E", "#1D4A35") },
+        { type: "card", w: 230, h: 148, r: 16, label: "WEB BUILDS", img: miniThumb("#1D4A35", "#EEE5D4", "#F7F2E8") },
+        { type: "card", w: 230, h: 148, r: 16, label: "UI SYSTEMS", img: miniThumb("#F7F2E8", "#1D4A35", "#1D4A35") },
         { type: "pill", w: 184, h: 46, r: 23, label: "SKILL 1: JS", cls: "periwinkle", textFlip: true },
         { type: "pill", w: 196, h: 46, r: 23, label: "SKILL 2: PYTHON", cls: "pink", textFlip: true },
         { type: "pill", w: 204, h: 46, r: 23, label: "SKILL 3: HTML/CSS", cls: "black", textFlip: true },
@@ -861,13 +867,13 @@
         { type: "dots", w: 92, h: 92, r: 16 },
         { type: "sticky", w: 132, h: 102, r: 12, textFlip: true },
         { type: "orb", w: 196, h: 196, circle: true },
-        { type: "jelly", kind: "ring", color: "#ff3b4e", light: "#ff8c97", dark: "#b80d22", w: 70, h: 70, circle: true },
-        { type: "jelly", kind: "ring", color: "#2f8cff", light: "#8bc0ff", dark: "#0f52b8", w: 66, h: 66, circle: true },
-        { type: "jelly", kind: "star", color: "#ffc61a", light: "#ffe680", dark: "#c78e00", w: 72, h: 72, circle: true },
-        { type: "jelly", kind: "star", color: "#b6e021", light: "#dff779", dark: "#799e08", w: 64, h: 64, circle: true },
-        { type: "jelly", kind: "heart", color: "#ff5fa2", light: "#ffa8cd", dark: "#bf2264", w: 68, h: 68, circle: true },
-        { type: "jelly", kind: "heart", color: "#7b4dff", light: "#b69eff", dark: "#491ec2", w: 66, h: 66, circle: true },
-        { type: "jelly", kind: "bean", color: "#ff7a1a", light: "#ffb57a", dark: "#bd4a00", w: 74, h: 50, r: 25 }
+        { type: "jelly", kind: "ring", color: "#F2462E", light: "#FF8C7A", dark: "#B02512", w: 70, h: 70, circle: true },
+        { type: "jelly", kind: "ring", color: "#1D4A35", light: "#4E8D6E", dark: "#0E291C", w: 66, h: 66, circle: true },
+        { type: "jelly", kind: "star", color: "#E89B2D", light: "#FFD17A", dark: "#A8660C", w: 72, h: 72, circle: true },
+        { type: "jelly", kind: "star", color: "#3D7A5A", light: "#77B895", dark: "#1B422E", w: 64, h: 64, circle: true },
+        { type: "jelly", kind: "heart", color: "#F2462E", light: "#FF9282", dark: "#A82311", w: 68, h: 68, circle: true },
+        { type: "jelly", kind: "heart", color: "#1D4A35", light: "#569677", dark: "#0E291C", w: 66, h: 66, circle: true },
+        { type: "jelly", kind: "bean", color: "#F2462E", light: "#FF9A8A", dark: "#B02512", w: 74, h: 50, r: 25 }
       ];
 
       const totalArea = specs.reduce((acc, s) => acc + (s.circle ? Math.PI * (s.w / 2) ** 2 : s.w * s.h), 0);
