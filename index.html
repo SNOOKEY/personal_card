@@ -622,7 +622,7 @@
 
   <main class="hero-frame" aria-label="Anas personal profile card">
     <header class="top-nav">
-      <button class="hold-contact-btn" id="contactHoldBtn" type="button" title="Hold for 3 seconds to send email" aria-label="Hold for 3 seconds to email anazmohamed222@gmail.com">
+      <button class="hold-contact-btn" id="contactHoldBtn" type="button" title="Hold for 2 seconds to email anazmohamed222@gmail.com" aria-label="Hold for 2 seconds to email anazmohamed222@gmail.com">
         <span class="hold-fill" id="contactHoldFill"></span>
         <span class="hold-label" id="contactHoldLabel">CONTACT ME</span>
       </button>
@@ -755,11 +755,10 @@
       applyTheme(cur === "dark" ? "light" : "dark");
     });
 
-    // Hold-to-Send Contact Me Button (3 seconds -> mailto:anazmohamed222@gmail.com)
+    // Hold-to-Send Contact Me Button (2 seconds -> mailto:anazmohamed222@gmail.com)
     const contactBtn = document.getElementById("contactHoldBtn");
     const contactFill = document.getElementById("contactHoldFill");
-    const contactLabel = document.getElementById("contactHoldLabel");
-    const HOLD_DURATION = 3000;
+    const HOLD_DURATION = 2000;
     let holdStart = 0;
     let holdRaf = null;
     let holdCompleted = false;
@@ -780,20 +779,18 @@
         if (p >= 1) {
           holdRaf = null;
           holdCompleted = true;
-          contactLabel.textContent = "OPENING MAIL ✓";
-          window.location.href = "mailto:anazmohamed222@gmail.com";
+          const mailLink = document.createElement("a");
+          mailLink.href = "mailto:anazmohamed222@gmail.com";
+          mailLink.click();
           setTimeout(() => {
             holdCompleted = false;
             contactFill.classList.add("resetting");
             contactFill.style.width = "0%";
             contactBtn.classList.remove("filled-text");
-            contactLabel.textContent = "CONTACT ME";
-          }, 1600);
+          }, 1200);
           return;
         }
 
-        const secsLeft = Math.ceil((HOLD_DURATION - elapsed) / 1000);
-        contactLabel.textContent = `HOLD ${secsLeft}S...`;
         holdRaf = requestAnimationFrame(step);
       }
       holdRaf = requestAnimationFrame(step);
@@ -808,7 +805,6 @@
         contactFill.classList.add("resetting");
         contactFill.style.width = "0%";
         contactBtn.classList.remove("filled-text");
-        contactLabel.textContent = "CONTACT ME";
       }
     }
 
