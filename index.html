@@ -122,12 +122,51 @@
       gap: 12px;
     }
 
-    .nav-tag {
-      font-size: 11px;
+    .hold-contact-btn {
+      justify-self: start;
+      position: relative;
+      overflow: hidden;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1.8px solid var(--ink);
+      background: var(--cream-elev);
+      color: var(--ink);
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .hold-contact-btn:hover { transform: translateY(-1px); }
+    .hold-contact-btn:active { transform: scale(0.97); }
+    .hold-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: var(--tomato);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hold-fill.resetting {
+      transition: width 0.25s ease-out;
+    }
+    .hold-label {
+      position: relative;
+      z-index: 1;
+    }
+    .hold-contact-btn.filled-text {
+      color: var(--oat);
     }
 
     .brand-logo {
@@ -550,9 +589,13 @@
 
     @media (max-width: 700px) {
       :root { --frame-margin: 10px; }
-      .top-nav { padding: 14px 16px 4px; grid-template-columns: auto 1fr; }
-      .nav-tag { display: none; }
-      .brand-logo { justify-self: start; }
+      .top-nav { padding: 14px 12px 4px; gap: 6px; }
+      .hold-contact-btn { height: 34px; padding: 0 10px; font-size: 10px; }
+      .brand-logo { font-size: 22px; }
+      .theme-switch { width: 56px; height: 32px; }
+      .theme-thumb { width: 22px; height: 22px; font-size: 11px; }
+      html[data-theme="dark"] .theme-thumb { transform: translateX(24px); }
+      .round-btn { width: 32px; height: 32px; font-size: 14px; }
       .hero-headline { font-size: clamp(36px, 10.5vw, 54px); }
     }
 
@@ -579,7 +622,10 @@
 
   <main class="hero-frame" aria-label="Anas personal profile card">
     <header class="top-nav">
-      <span class="nav-tag">PROFILE CARD</span>
+      <button class="hold-contact-btn" id="contactHoldBtn" type="button" title="Hold for 3 seconds to send email" aria-label="Hold for 3 seconds to email anazmohamed222@gmail.com">
+        <span class="hold-fill" id="contactHoldFill"></span>
+        <span class="hold-label" id="contactHoldLabel">CONTACT ME</span>
+      </button>
 
       <div class="brand-logo" aria-label="Anas wordmark">anas<span style="color:var(--tomato);">.</span></div>
 
@@ -708,6 +754,70 @@
       const cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
       applyTheme(cur === "dark" ? "light" : "dark");
     });
+
+    // Hold-to-Send Contact Me Button (3 seconds -> mailto:anazmohamed222@gmail.com)
+    const contactBtn = document.getElementById("contactHoldBtn");
+    const contactFill = document.getElementById("contactHoldFill");
+    const contactLabel = document.getElementById("contactHoldLabel");
+    const HOLD_DURATION = 3000;
+    let holdStart = 0;
+    let holdRaf = null;
+    let holdCompleted = false;
+
+    function startHold(e) {
+      if (e.type === "keydown" && (e.key !== " " && e.key !== "Enter")) return;
+      if (e.type === "keydown" && e.repeat) return;
+      if (holdRaf || holdCompleted) return;
+      contactFill.classList.remove("resetting");
+      holdStart = performance.now();
+
+      function step(now) {
+        const elapsed = now - holdStart;
+        const p = Math.min(1, elapsed / HOLD_DURATION);
+        contactFill.style.width = (p * 100).toFixed(2) + "%";
+        contactBtn.classList.toggle("filled-text", p > 0.42);
+
+        if (p >= 1) {
+          holdRaf = null;
+          holdCompleted = true;
+          contactLabel.textContent = "OPENING MAIL ✓";
+          window.location.href = "mailto:anazmohamed222@gmail.com";
+          setTimeout(() => {
+            holdCompleted = false;
+            contactFill.classList.add("resetting");
+            contactFill.style.width = "0%";
+            contactBtn.classList.remove("filled-text");
+            contactLabel.textContent = "CONTACT ME";
+          }, 1600);
+          return;
+        }
+
+        const secsLeft = Math.ceil((HOLD_DURATION - elapsed) / 1000);
+        contactLabel.textContent = `HOLD ${secsLeft}S...`;
+        holdRaf = requestAnimationFrame(step);
+      }
+      holdRaf = requestAnimationFrame(step);
+    }
+
+    function cancelHold() {
+      if (holdRaf) {
+        cancelAnimationFrame(holdRaf);
+        holdRaf = null;
+      }
+      if (!holdCompleted) {
+        contactFill.classList.add("resetting");
+        contactFill.style.width = "0%";
+        contactBtn.classList.remove("filled-text");
+        contactLabel.textContent = "CONTACT ME";
+      }
+    }
+
+    contactBtn.addEventListener("pointerdown", startHold);
+    contactBtn.addEventListener("pointerup", cancelHold);
+    contactBtn.addEventListener("pointerleave", cancelHold);
+    contactBtn.addEventListener("pointercancel", cancelHold);
+    contactBtn.addEventListener("keydown", startHold);
+    contactBtn.addEventListener("keyup", cancelHold);
 
     // Inline SVG data URIs for mini cards (zero external assets)
     function miniThumb(bg, accent, ink) {
