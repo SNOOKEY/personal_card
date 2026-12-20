@@ -10,17 +10,17 @@
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --oat: #EEE5D4;
-      --oat-elev: #F7F2E8;
-      --forest: #1D4A35;
-      --forest-soft: #2B654A;
-      --tomato: #F2462E;
+      --oat: #F4F7FB;
+      --oat-elev: #FFFFFF;
+      --forest: #1B4965;
+      --forest-soft: #2B6488;
+      --tomato: #E10600;
 
       --bg-page: var(--forest);
       --cream: var(--oat);
       --cream-elev: var(--oat-elev);
       --ink: var(--forest);
-      --muted: #4A6F5D;
+      --muted: #4E748C;
       --periwinkle: var(--forest);
       --sky: var(--forest-soft);
       --pink: var(--tomato);
@@ -29,18 +29,18 @@
       --border: 2.5px solid var(--ink);
       --frame-radius: 30px;
       --frame-margin: 24px;
-      --shadow-card: 0 10px 24px rgba(15, 41, 29, 0.16);
+      --shadow-card: 0 10px 24px rgba(15, 41, 58, 0.16);
       --font-serif: 'Instrument Serif', Georgia, serif;
       --font-sans: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-hand: 'Caveat', cursive;
     }
 
     html[data-theme="dark"] {
-      --bg-page: #10291D;
-      --cream: #183C2B;
-      --cream-elev: #214E39;
-      --ink: #EEE5D4;
-      --muted: #B9CBBF;
+      --bg-page: #0B1F2D;
+      --cream: #133145;
+      --cream-elev: #1B445E;
+      --ink: #F4F7FB;
+      --muted: #A9C2D4;
       --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
@@ -72,8 +72,8 @@
       filter: blur(80px);
       opacity: 0.72;
     }
-    .bg-glow-1 { width: 520px; height: 520px; top: -120px; left: -80px; background: rgba(238, 229, 212, 0.22); }
-    .bg-glow-2 { width: 580px; height: 580px; bottom: -160px; right: -100px; background: rgba(242, 70, 46, 0.16); }
+    .bg-glow-1 { width: 520px; height: 520px; top: -120px; left: -80px; background: rgba(244, 247, 251, 0.24); }
+    .bg-glow-2 { width: 580px; height: 580px; bottom: -160px; right: -100px; background: rgba(225, 6, 0, 0.16); }
     html[data-theme="dark"] .bg-glow { opacity: 0.35; }
 
     .bg-curves {
@@ -86,7 +86,7 @@
     }
     .bg-curves path {
       fill: none;
-      stroke: rgba(238, 229, 212, 0.22);
+      stroke: rgba(244, 247, 251, 0.24);
       stroke-width: 1.8;
     }
     html[data-theme="dark"] .bg-curves path {
@@ -190,7 +190,7 @@
       padding: 0;
       border-radius: 999px;
       border: none;
-      background: rgba(29, 74, 53, 0.28);
+      background: rgba(27, 73, 101, 0.28);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -586,6 +586,23 @@
     .jelly-wrap { display: flex; align-items: center; justify-content: center; }
     .jelly-wrap svg { width: 100%; height: 100%; overflow: visible; display: block; pointer-events: none; }
 
+    .logo-badge {
+      background: var(--oat-elev);
+      border: 2.2px solid var(--forest);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: 0 10px 22px rgba(27, 73, 101, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    html[data-theme="dark"] .logo-badge {
+      background: var(--cream-elev);
+      border-color: var(--oat);
+    }
+    .logo-badge svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+
     .grab-hint {
       position: absolute;
       left: 50%;
@@ -644,7 +661,7 @@
 
   <main class="hero-frame" aria-label="Anas personal profile card">
     <header class="top-nav">
-      <a class="hold-contact-btn" id="contactHoldBtn" href="mailto:anazmohamed222@gmail.com" aria-label="Email anazmohamed222@gmail.com">
+      <a class="hold-contact-btn" id="contactHoldBtn" href="https://www.linkedin.com/in/mohamedanas22" target="_blank" rel="noopener noreferrer" aria-label="Open Mohamed Anas LinkedIn profile">
         <span class="hold-fill" id="contactHoldFill"></span>
         <span class="hold-label" id="contactHoldLabel">CONTACT ME</span>
       </a>
@@ -666,8 +683,8 @@
             <span class="reveal-word" style="--d:0.11s;">
               <span class="orb-letter-slot">
                 <svg class="orb-arrows-svg" viewBox="0 0 80 48" aria-hidden="true">
-                  <path class="draw-path draw-d3" d="M 16 4 Q 24 22 33 38 M 26 35 L 33 39 L 36 31" stroke="#1D4A35" stroke-width="2.6" />
-                  <path class="draw-path draw-d3" d="M 64 6 Q 56 22 47 38 M 44 31 L 47 39 L 54 35" stroke="#1D4A35" stroke-width="2.6" />
+                  <path class="draw-path draw-d3" d="M 16 4 Q 24 22 33 38 M 26 35 L 33 39 L 36 31" stroke="#1B4965" stroke-width="2.6" />
+                  <path class="draw-path draw-d3" d="M 64 6 Q 56 22 47 38 M 44 31 L 47 39 L 54 35" stroke="#1B4965" stroke-width="2.6" />
                 </svg>
                 <canvas class="hero-orb-canvas" id="heroOrb" aria-label="Iridescent 3D orb"></canvas>
               </span>f
@@ -678,15 +695,15 @@
               <span class="wavy-phrase">
                 all
                 <svg class="wavy-svg" viewBox="0 0 220 26" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="draw-path draw-d1" d="M 4 14 Q 28 3, 52 14 T 100 14 T 148 14 T 216 12" stroke="#F2462E" stroke-width="4.5" />
+                  <path class="draw-path draw-d1" d="M 4 14 Q 28 3, 52 14 T 100 14 T 148 14 T 216 12" stroke="#E10600" stroke-width="4.5" />
                 </svg>
               </span>
             </span>
             <span class="reveal-word" style="--d:0.25s;">
               trad<span class="spark-letter">e<svg class="spark-svg" viewBox="0 0 60 36" aria-hidden="true">
-                <path class="draw-path draw-d2" d="M 14 26 L 6 10" stroke="#F2462E" stroke-width="3" />
-                <path class="draw-path draw-d2" d="M 30 22 L 30 4" stroke="#F2462E" stroke-width="3" />
-                <path class="draw-path draw-d2" d="M 46 26 L 54 10" stroke="#F2462E" stroke-width="3" />
+                <path class="draw-path draw-d2" d="M 14 26 L 6 10" stroke="#E10600" stroke-width="3" />
+                <path class="draw-path draw-d2" d="M 30 22 L 30 4" stroke="#E10600" stroke-width="3" />
+                <path class="draw-path draw-d2" d="M 46 26 L 54 10" stroke="#E10600" stroke-width="3" />
               </svg></span>s
             </span>
           </span>
@@ -707,9 +724,9 @@
         </div>
       </div>
 
-      <!-- Name, Role, Experience, LinkedIn & Interactive 3 Technical Skills -->
+      <!-- Role, 3 YOE & Interactive 3 Technical Skills -->
       <div class="hero-meta">
-        <div class="hero-role" id="heroNameRole">ANAS · SOFTWARE ENGINEER · ~3 YEARS EXPERIENCE · <a class="hero-link" href="https://www.linkedin.com/in/mohamedanas22" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a></div>
+        <div class="hero-role" id="heroNameRole">SOFTWARE ENGINEER · 3 YOE</div>
       </div>
       <div class="skills-row" id="skillsRow" aria-label="Three technical skills"></div>
     </div>
@@ -731,11 +748,9 @@
     // PROFILE DATA & INTERACTIVE SKILLS
     // =========================================================================
     const PROFILE = {
-      name: "Mohamed Anas",
-      shortName: "Anas",
+      name: "Anas",
       role: "Software Engineer",
-      experience: "~3 yrs experience",
-      location: "Bangalore, India",
+      experience: "3 YOE",
       linkedin: "https://www.linkedin.com/in/mohamedanas22",
       skills: [
         { id: "frontend", label: "Frontend", logos: ["react", "js", "claude"] },
@@ -761,8 +776,8 @@
     };
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("noteName").textContent = PROFILE.shortName;
-    document.getElementById("heroNameRole").innerHTML = `${PROFILE.name.toUpperCase()} · ${PROFILE.role.toUpperCase()} · ${PROFILE.experience.toUpperCase()} · ${PROFILE.location.toUpperCase()} · <a class="hero-link" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>`;
+    document.getElementById("noteName").textContent = PROFILE.name;
+    document.getElementById("heroNameRole").textContent = `${PROFILE.role.toUpperCase()} · ${PROFILE.experience.toUpperCase()}`;
 
     const skillsRow = document.getElementById("skillsRow");
     let activeSkillId = null;
@@ -1137,9 +1152,9 @@
       engine.gravity.y = 1.1;
 
       const specs = [
-        { type: "card", w: 230, h: 148, r: 16, label: "VLLM ON K8S", img: miniThumb("#F7F2E8", "#F2462E", "#1D4A35") },
-        { type: "card", w: 230, h: 148, r: 16, label: "VOICE AGENT API", img: miniThumb("#1D4A35", "#EEE5D4", "#F7F2E8") },
-        { type: "card", w: 230, h: 148, r: 16, label: "AWS EKS & GITOPS", img: miniThumb("#F7F2E8", "#1D4A35", "#1D4A35") },
+        { type: "card", w: 230, h: 148, r: 16, label: "VLLM ON K8S", img: miniThumb("#FFFFFF", "#E10600", "#1B4965") },
+        { type: "card", w: 230, h: 148, r: 16, label: "VOICE AGENT API", img: miniThumb("#1B4965", "#F4F7FB", "#FFFFFF") },
+        { type: "card", w: 230, h: 148, r: 16, label: "AWS EKS & GITOPS", img: miniThumb("#FFFFFF", "#1B4965", "#1B4965") },
         { type: "pill", w: 158, h: 46, r: 23, label: "FRONTEND", cls: "periwinkle", textFlip: true },
         { type: "pill", w: 154, h: 46, r: 23, label: "BACKEND", cls: "pink", textFlip: true },
         { type: "pill", w: 172, h: 46, r: 23, label: "DEPLOYMENT", cls: "black", textFlip: true },
@@ -1150,21 +1165,21 @@
         { type: "dots", w: 92, h: 92, r: 16 },
         { type: "sticky", w: 132, h: 102, r: 12, textFlip: true },
         { type: "orb", w: 196, h: 196, circle: true },
-        { type: "jelly", kind: "ring", color: "#F2462E", light: "#FF8C7A", dark: "#B02512", w: 68, h: 68, circle: true },
-        { type: "jelly", kind: "star", color: "#E89B2D", light: "#FFD17A", dark: "#A8660C", w: 70, h: 70, circle: true },
-        { type: "jelly", kind: "heart", color: "#F2462E", light: "#FF9282", dark: "#A82311", w: 66, h: 66, circle: true },
-        { type: "jelly", kind: "bean", color: "#1D4A35", light: "#569677", dark: "#0E291C", w: 70, h: 48, r: 24 },
-        { type: "logo-jelly", logo: "docker", w: 82, h: 82, circle: true },
-        { type: "logo-jelly", logo: "k8s", w: 80, h: 80, circle: true },
-        { type: "logo-jelly", logo: "js", w: 74, h: 74, r: 18 },
-        { type: "logo-jelly", logo: "react", w: 80, h: 80, circle: true },
-        { type: "logo-jelly", logo: "python", w: 80, h: 80, circle: true },
-        { type: "logo-jelly", logo: "claude", w: 78, h: 78, circle: true },
-        { type: "logo-jelly", logo: "agy", w: 78, h: 78, circle: true },
-        { type: "logo-jelly", logo: "ts", w: 74, h: 74, r: 18 },
-        { type: "logo-jelly", logo: "fastapi", w: 78, h: 78, circle: true },
-        { type: "logo-jelly", logo: "postgres", w: 78, h: 78, circle: true },
-        { type: "logo-jelly", logo: "git", w: 78, h: 78, circle: true }
+        { type: "jelly", kind: "ring", color: "#E10600", light: "#FF706B", dark: "#990400", w: 68, h: 68, circle: true },
+        { type: "jelly", kind: "star", color: "#2B6488", light: "#7EB2D4", dark: "#133145", w: 70, h: 70, circle: true },
+        { type: "jelly", kind: "heart", color: "#E10600", light: "#FF706B", dark: "#990400", w: 66, h: 66, circle: true },
+        { type: "jelly", kind: "bean", color: "#1B4965", light: "#6499BA", dark: "#0B1F2D", w: 70, h: 48, r: 24 },
+        { type: "logo-jelly", logo: "docker", w: 78, h: 78, r: 22 },
+        { type: "logo-jelly", logo: "k8s", w: 78, h: 78, r: 22 },
+        { type: "logo-jelly", logo: "js", w: 78, h: 78, r: 22 },
+        { type: "logo-jelly", logo: "react", w: 78, h: 78, r: 22 },
+        { type: "logo-jelly", logo: "python", w: 78, h: 78, r: 22 },
+        { type: "logo-jelly", logo: "claude", w: 78, h: 78, r: 22 },
+        { type: "logo-jelly", logo: "agy", w: 78, h: 78, r: 22 },
+        { type: "logo-jelly", logo: "ts", w: 78, h: 78, r: 22 },
+        { type: "logo-jelly", logo: "fastapi", w: 78, h: 78, r: 22 },
+        { type: "logo-jelly", logo: "postgres", w: 78, h: 78, r: 22 },
+        { type: "logo-jelly", logo: "git", w: 78, h: 78, r: 22 }
       ];
 
       const totalArea = specs.reduce((acc, s) => acc + (s.circle ? Math.PI * (s.w / 2) ** 2 : s.w * s.h), 0);
@@ -1228,9 +1243,11 @@
           el.classList.add("jelly-wrap");
           el.innerHTML = makeJellySVG(spec.kind, spec.color, spec.light, spec.dark);
         } else if (spec.type === "logo-jelly") {
-          el.classList.add("jelly-wrap");
+          el.classList.add("logo-badge", "holo");
+          el.style.borderRadius = `${Math.round(spec.r * S)}px`;
+          el.style.padding = `${Math.max(5, Math.round(9 * S))}px`;
           el.setAttribute("aria-label", `${spec.logo} logo`);
-          el.innerHTML = makeLogoJellySVG(spec.logo);
+          el.innerHTML = makeLogoJellySVG(spec.logo, true);
         }
 
         const x = ((idx + 0.5) / specs.length) * (boxW * 0.84) + boxW * 0.08 + (Math.random() - 0.5) * 40;
