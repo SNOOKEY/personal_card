@@ -354,10 +354,7 @@
     /* Physics Pile */
     .pile-stage {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 50%;
+      inset: 0;
       z-index: 15;
       overflow: hidden;
       pointer-events: auto;
@@ -523,7 +520,6 @@
       .nav-tag { display: none; }
       .brand-logo { justify-self: start; }
       .hero-headline { font-size: clamp(36px, 10.5vw, 54px); }
-      .pile-stage { height: 58%; }
     }
 
     a:focus-visible, button:focus-visible, .pile-item:focus-visible {
@@ -891,7 +887,7 @@
       ];
 
       const totalArea = specs.reduce((acc, s) => acc + (s.circle ? Math.PI * (s.w / 2) ** 2 : s.w * s.h), 0);
-      const S = Math.max(0.42, Math.min(1.12, Math.sqrt((0.58 * boxW * boxH) / totalArea)));
+      const S = Math.max(0.42, Math.min(1.12, Math.sqrt((0.58 * boxW * (boxH * 0.52)) / totalArea)));
       currentScale = S;
 
       const wallThick = 120;
@@ -899,6 +895,15 @@
       const leftWall = Bodies.rectangle(-wallThick / 2, boxH / 2 - 400, wallThick, boxH + 1600, { isStatic: true });
       const rightWall = Bodies.rectangle(boxW + wallThick / 2, boxH / 2 - 400, wallThick, boxH + 1600, { isStatic: true });
       World.add(myEngine.world, [floor, leftWall, rightWall]);
+
+      if (!reducedMotion) {
+        const ceilTid = setTimeout(() => {
+          if (engine !== myEngine) return;
+          const ceiling = Bodies.rectangle(boxW / 2, -wallThick / 2, boxW + 400, wallThick, { isStatic: true, restitution: 0.4 });
+          World.add(myEngine.world, ceiling);
+        }, 420 + specs.length * 55 + 800);
+        spawnTimers.push(ceilTid);
+      }
 
       specs.forEach((spec, idx) => {
         const w = spec.w * S;
@@ -998,8 +1003,8 @@
       const sRoot = Math.sqrt(currentScale);
       for (const item of pileItems) {
         if (!item.spawned) continue;
-        Body.setVelocity(item.body, { x: (Math.random() - 0.5) * 10 * sRoot, y: -(13 + Math.random() * 10) * sRoot });
-        Body.setAngularVelocity(item.body, (Math.random() - 0.5) * 0.24);
+        Body.setVelocity(item.body, { x: (Math.random() - 0.5) * 14 * sRoot, y: -(18 + Math.random() * 12) * sRoot });
+        Body.setAngularVelocity(item.body, (Math.random() - 0.5) * 0.28);
         if (item.isJelly) item.wobbleV += 0.25;
       }
     }
